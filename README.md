@@ -1,16 +1,19 @@
-## Hi there 👋
+# Галсан Дугданов
 
-<!--
-**dugdanovgalsan-ops/dugdanovgalsan-ops** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Embedded C · STM8 · Электроника**  
+Томский политехнический университет · Электроника и наноэлектроника
 
-Here are some ideas to get you started:
+Учусь на третьем курсе ТПУ. Мне интересно проследить весь путь сигнала от входа микроконтроллера до того, что видно на дисплее или осциллографе. Работаю с STM8S207RB на C и ассемблере. Для моделирования схем использую Multisim, для расчётов — MATLAB.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## От терминала до дисплея
+
+В терминале отправляю `67676767`. Микроконтроллер принимает байты по UART1, выбирает цифры и рисует их на МТ-12864J. В [разборе проекта](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/uart) показываю, как проверял приём одного байта и зачем понадобился кольцевой буфер.
+
+| Работа на STM8 | Что внутри |
+| --- | --- |
+| [UART1 и графический дисплей](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/uart) | Проверка связи в режиме петли, 9600 бод, вывод восьми цифр |
+| [АЦП и ШИМ](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/adc) | Как 10-разрядный код задаёт длительность импульса на TIM2 |
+| [Внешнее прерывание](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/irq) | Как найти вектор IRQ4 и проверить стек в отладчике |
+| [Графика на МТ-12864J](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/lcd) | Выбор кристалла, адресация страницы и отрисовка буквы «В» |
+
+В каждой папке есть краткий разбор и ссылка на исходный отчёт. [Примеры на C и тесты](https://github.com/dugdanovgalsan-ops/dugdanovgalsan-ops/tree/main/examples) позволяют проверить обработку данных без платы.
